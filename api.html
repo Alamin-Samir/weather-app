@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Dhaka Weather</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #weather-box {
+      display: inline-block;
+      padding: 20px 30px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background: #f0f0f0;
+    }
+    h2 {
+      margin: 0;
+    }
+    p {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="weather-box">
+  <h2 id="city">Loading...</h2>
+  <p>Temperature: <span id="temp">--</span></p>
+  <p>Humidity: <span id="hum">--</span></p>
+  <p>Condition: <span id="cond">--</span></p>
+  <button id="refresh">Refresh Now</button>
+</div>
+
+<script>
+const API_KEY = "8243a45aa40f68ea50573ad89dd40227"; // তোমার API Key
+const CITY = "kolkata";
+
+function fetchWeather() {
+  $.ajax({
+    url: "https://api.openweathermap.org/data/2.5/weather",
+    method: "GET",
+    data: {
+      q: CITY,
+      appid: API_KEY,
+      units: "metric"
+    },
+    success: function(data) {
+      $("#city").text(data.name);
+      $("#temp").text(data.main.temp + "°C");
+      $("#hum").text(data.main.humidity + "%");
+      $("#cond").text(data.weather[0].description);
+    },
+    error: function(error) {
+      $("#city").text("Weather load error!");
+      console.log(error);
+    }
+  });
+}
+
+// Load immediately
+fetchWeather();
+
+// Auto-refresh every 10 seconds
+setInterval(fetchWeather, 10000);
+
+// Button manual refresh
+$("#refresh").click(fetchWeather);
+</script>
+
+</body>
+</html>
